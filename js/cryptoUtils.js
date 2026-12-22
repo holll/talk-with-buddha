@@ -13,7 +13,11 @@ const mapping = {
   "+": "咩", "/": "输", "=": "漫"
 };
 
-const reverseMapping = Object.fromEntries(Object.entries(mapping).map(([k, v]) => [v, k]));
+// 使用 reduce 代替 Object.fromEntries，避免较旧移动 WebView 在模块初始化时失败。
+const reverseMapping = Object.keys(mapping).reduce((result, key) => {
+  result[mapping[key]] = key;
+  return result;
+}, {});
 
 export function encrypt(msg, key) {
   if (key === "") {
@@ -38,6 +42,7 @@ export function decrypt(msg, key) {
     str = str.split(k).join(v);
   });
   const decrypted = CryptoJS.AES.decrypt("U2FsdGVkX1" + str, key).toString(CryptoJS.enc.Utf8);
+  // 旧 AES-CBC 格式没有认证标签，无法可靠区分错误密钥和合法任意 Unicode 文本。
   if (!decrypted) throw new Error("解密失败");
   return decrypted;
 }
