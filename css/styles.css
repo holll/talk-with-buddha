@@ -1,21 +1,23 @@
-/* 精简工具页视觉系统：暖纸、墨色、陶土红 */
+/* 精简工具页视觉系统：白底、墨色、陶土红 */
 :root {
-  --paper: #f4efe6;
-  --surface: #fffdf9;
-  --surface-muted: #f1ece4;
+  --surface: #fff;
+  --surface-muted: #f5f5f5;
   --ink: #202521;
   --ink-soft: #5f6962;
-  --line: #d8cdbc;
+  --line: #dedede;
+  --control-border: #8a8a8a;
   --accent: #a54c37;
   --accent-deep: #7f3528;
   --gold: #b7894b;
+  --control-height: 3rem;
   --shadow: 0 12px 32px rgba(67, 47, 28, .09);
   --font-body: "PingFang SC", "Noto Sans CJK SC", "Source Han Sans SC", sans-serif;
   --font-display: "STSong", "Songti SC", "Noto Serif CJK SC", "Source Han Serif SC", serif;
 }
 
-html {
-  background: var(--paper);
+html,
+body {
+  background: var(--surface);
 }
 
 body {
@@ -26,7 +28,6 @@ body {
   color: var(--ink);
   font-family: var(--font-body);
   overflow-wrap: break-word;
-  background: linear-gradient(135deg, #f7f3ec 0%, var(--paper) 54%, #f0e9df 100%);
 }
 
 body > .container {
@@ -69,10 +70,27 @@ h1 span {
 .workbench {
   padding: clamp(.95rem, 3vw, 1.45rem);
   text-align: left;
-  border: 1px solid rgba(216, 205, 188, .92);
+  border: 1px solid var(--line);
   border-radius: 16px;
-  background: rgba(255, 252, 247, .92);
+  background: var(--surface);
   box-shadow: var(--shadow);
+}
+
+.control-row {
+  display: grid;
+  gap: .5rem .75rem;
+  margin-bottom: 1rem;
+}
+
+.key-field {
+  min-width: 0;
+}
+
+@media (min-width: 768px) {
+  .control-row {
+    grid-template-columns: minmax(0, 1fr) minmax(13rem, auto) auto;
+    align-items: end;
+  }
 }
 
 .form-group {
@@ -95,10 +113,9 @@ h1 span {
   color: var(--ink);
   font-size: max(1rem, 1em);
   text-align: left;
-  border: 1px solid var(--line);
+  border: 1px solid var(--control-border);
   border-radius: 12px;
-  background: rgba(255, 253, 249, .86);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .75);
+  background: var(--surface);
   transition: border-color .18s ease, box-shadow .18s ease, background-color .18s ease;
 }
 
@@ -113,7 +130,8 @@ textarea.form-control {
 }
 
 .form-control::placeholder {
-  color: #98938a;
+  color: var(--ink-soft);
+  opacity: 1;
 }
 
 .form-control:focus {
@@ -123,32 +141,20 @@ textarea.form-control {
   outline: none;
 }
 
-.button-cen {
-  padding-top: 5px;
-  padding-bottom: 5px;
-  text-align: center;
+#text-key {
+  height: auto;
+  min-height: var(--control-height);
+  padding-block: .625rem;
 }
 
-.leftb {
-  text-align: left;
-}
-
-.action-column,
-.key-column {
-  padding-top: .25rem;
-}
-
-.action-column .btn-group {
-  display: flex;
-  width: 100%;
-}
-
-.action-column .btn-group .btn {
-  flex: 1 1 50%;
+.process-actions .btn {
+  flex: 1 1 0;
+  min-width: 0;
+  padding-inline: .5rem;
 }
 
 .workbench .btn {
-  min-height: 3rem;
+  min-height: var(--control-height);
   border-width: 1px;
   border-radius: 999px;
   font-weight: 700;
@@ -197,30 +203,35 @@ textarea.form-control {
   background: #e6d5b9;
 }
 
-.form-check {
-  width: fit-content;
-  margin-top: .85rem;
-  padding: .25rem .85rem .25rem .6rem;
-  border: 1px solid rgba(216, 205, 188, .9);
-  border-radius: 999px;
-  background: rgba(248, 243, 235, .7);
+.auto-option {
+  display: flex;
+  align-items: center;
+  justify-self: start;
+  min-height: var(--control-height);
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: .875rem;
+  cursor: pointer;
 }
 
-.form-check-input {
+.auto-option input {
+  flex: none;
+  width: 1.125rem;
+  height: 1.125rem;
+  margin: 0 .5rem 0 0;
   accent-color: var(--accent);
 }
 
-.form-check-label {
-  color: var(--ink-soft);
-  font-size: .84rem;
-  letter-spacing: .03em;
+.auto-option input:focus-visible {
+  outline: 2px solid var(--accent-deep);
+  outline-offset: 2px;
 }
 
 .lowroe {
   margin-top: .25rem;
   padding-top: .9rem;
   padding-bottom: 0;
-  border-top: 1px solid rgba(216, 205, 188, .88);
+  border-top: 1px solid var(--line);
 }
 
 .lowroe-inner {
@@ -242,16 +253,16 @@ textarea.form-control {
 .lowroe .btn {
   color: var(--ink-soft);
   white-space: nowrap;
-  border-color: var(--line);
-  background: rgba(255, 253, 249, .74);
+  border-color: var(--control-border);
+  background: var(--surface);
   box-shadow: none;
 }
 
 .lowroe .btn:hover,
 .lowroe .btn:focus-visible {
   color: var(--accent-deep);
-  border-color: rgba(165, 76, 55, .45);
-  background: #fffaf2;
+  border-color: var(--accent);
+  background: var(--surface-muted);
 }
 
 /* 固定提示条保持单行、紧凑且可关闭 */
@@ -296,7 +307,7 @@ textarea.form-control {
 .modal-content {
   border: 1px solid var(--line);
   border-radius: 16px;
-  background: #fffaf3;
+  background: var(--surface);
   box-shadow: 0 20px 50px rgba(45, 31, 20, .18);
 }
 
@@ -344,30 +355,6 @@ textarea.form-control {
 @media (pointer: coarse), (max-width: 575.98px) {
   .btn {
     min-height: 44px;
-  }
-
-  .form-check {
-    display: flex;
-    align-items: center;
-    min-height: 44px;
-    padding-left: .6rem;
-  }
-
-  .form-check-input {
-    position: static;
-    flex: 0 0 auto;
-    width: 1.25rem;
-    height: 1.25rem;
-    margin: 0 .5rem 0 0;
-  }
-
-  .form-check-label {
-    display: flex;
-    align-items: center;
-    flex: 1 1 auto;
-    min-height: 44px;
-    padding-block: .25rem;
-    line-height: 1.5;
   }
 
   .footer a {
